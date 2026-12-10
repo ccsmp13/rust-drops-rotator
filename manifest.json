@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Rust Drops Rotator",
+  "version": "1.0.0",
+  "description": "Watches one live streamer per team for a set time, claims Twitch drops, then rotates to the next team.",
+  "permissions": ["storage", "alarms", "tabs", "debugger"],
+  "host_permissions": ["https://www.twitch.tv/*", "https://gql.twitch.tv/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Rust Drops Rotator" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
